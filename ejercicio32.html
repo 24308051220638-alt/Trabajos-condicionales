@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ejercicio 3.2</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+
+        body{
+            background:#f1f5f9;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+    </style>
+
+</head>
+
+<body class="p-6 md:p-8 min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+
+        <!-- HEADER -->
+        <header class="bg-white rounded-3xl shadow-sm border border-slate-100 p-5 flex justify-between items-center mb-8">
+
+            <div>
+
+                <h1 class="text-4xl font-black text-slate-800">
+                    EJERCICIO <span class="text-[#5a56e0]">3.2</span>
+                </h1>
+
+                <p class="text-slate-400 mt-2">
+                    SUELDO SEMANAL
+                </p>
+
+            </div>
+
+            <!-- BOTON -->
+            <a href="problemas.html"
+            class="bg-[#1a1c22] text-white px-8 py-3 rounded-2xl font-bold
+            hover:bg-slate-800 hover:scale-105 hover:-translate-y-1 hover:shadow-2xl
+            transition-all duration-300 active:scale-95">
+                VOLVER
+
+            </a>
+
+        </header>
+
+        <!-- CONTENIDO -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-100 p-10">
+
+            <!-- DESCRIPCION -->
+            <div class="bg-indigo-50 border-l-4 border-[#5a56e0] p-6 rounded-r-xl mb-10 text-slate-700">
+
+                Calcular sueldo semanal con horas extra dobles después de 40 horas.
+
+            </div>
+
+            <!-- FORMULARIO -->
+            <div class="max-w-xl mx-auto space-y-5">
+
+                <!-- INPUT HORAS -->
+                <input 
+                    type="number"
+                    id="horas"
+                    placeholder="Horas trabajadas"
+                    class="w-full p-5 rounded-2xl border border-slate-200 outline-none focus:ring-2 focus:ring-[#5a56e0] transition-all"
+                >
+
+                <!-- INPUT PAGO -->
+                <input 
+                    type="number"
+                    id="pago"
+                    placeholder="Pago por hora"
+                    class="w-full p-5 rounded-2xl border border-slate-200 outline-none focus:ring-2 focus:ring-[#5a56e0] transition-all"
+                >
+
+                <!-- BOTON -->
+                <button 
+                    onclick="calcular()"
+                    class="w-full bg-[#5a56e0] text-white p-5 rounded-2xl font-bold shadow-lg transition-all duration-300 hover:bg-[#4844c9] hover:scale-105 hover:-translate-y-1 hover:shadow-2xl active:scale-95"
+                >
+
+                    CALCULAR
+
+                </button>
+
+                <!-- RESULTADO -->
+                <div 
+                    id="resultado"
+                    class="border-2 border-dashed border-indigo-200 p-8 rounded-3xl text-center font-black text-2xl text-[#5a56e0] transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                >
+
+                    ESPERANDO DATOS...
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        function calcular(){
+
+            let h = Number(document.getElementById('horas').value);
+            let p = Number(document.getElementById('pago').value);
+
+            let total;
+
+            if(h > 40){
+
+                total = (40 * p) + ((h - 40) * p * 2);
+
+            }
+            else{
+
+                total = h * p;
+
+            }
+
+            document.getElementById('resultado').innerText = "SUELDO: $" + total;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

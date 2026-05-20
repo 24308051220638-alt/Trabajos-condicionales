@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3.6</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body{
+            background:#f1f5f9;
+            font-family:'Segoe UI', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="p-6 md:p-8 min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+
+        <header class="bg-white rounded-3xl shadow-sm border border-slate-100 p-5 flex justify-between items-center mb-8">
+
+            <div>
+                <h1 class="text-4xl font-black text-slate-800">
+                    EJERCICIO <span class="text-[#5a56e0]">3.6</span>
+                </h1>
+
+                <p class="text-slate-400 mt-2 font-bold tracking-widest uppercase text-xs">
+                    Descuentos
+                </p>
+            </div>
+
+            <!-- BOTÓN VOLVER CON MOVIMIENTO -->
+            <a href="problemas.html"
+            class="bg-[#1a1c22] text-white px-8 py-3 rounded-2xl font-bold
+            hover:bg-slate-800 hover:scale-105 hover:-translate-y-1 hover:shadow-2xl
+            transition-all duration-300 active:scale-95">
+
+                VOLVER
+
+            </a>
+
+        </header>
+
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-100 p-10">
+
+            <div class="bg-indigo-50 border-l-4 border-[#5a56e0] p-6 rounded-r-xl mb-10">
+
+                <p class="text-indigo-900 font-medium italic">
+                    Calcular el costo final y el descuento aplicado a un artículo según su precio.
+                </p>
+
+            </div>
+
+            <div class="max-w-xl mx-auto space-y-5">
+
+                <div>
+
+                    <label class="text-[10px] font-bold text-slate-400 uppercase ml-2 mb-1 block tracking-wider">
+                        Precio del Artículo
+                    </label>
+
+                    <input type="number"
+                    id="precio"
+                    placeholder="0.00"
+                    class="w-full p-5 rounded-2xl border border-slate-200 outline-none focus:ring-2 focus:ring-[#5a56e0] transition-all">
+
+                </div>
+
+                <!-- BOTON CALCULAR CON MOVIMIENTO -->
+                <button onclick="calcular()"
+                class="w-full bg-[#5a56e0] text-white p-5 rounded-2xl font-bold shadow-lg shadow-indigo-100
+                hover:bg-[#4844c9] hover:scale-105 hover:-translate-y-1 hover:shadow-2xl
+                transition-all duration-300 active:scale-95">
+
+                    CALCULAR
+
+                </button>
+
+                <div id="resultado"
+                class="border-2 border-dashed border-indigo-200 p-8 rounded-3xl text-center font-black text-2xl text-[#5a56e0] bg-indigo-50/30">
+
+                    ESPERANDO DATOS...
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        function calcular(){
+
+            let p = Number(document.getElementById('precio').value);
+            let descuento;
+
+            if(p >= 200){
+                descuento = 0.15;
+            }
+            else if(p > 100){
+                descuento = 0.12;
+            }
+            else{
+                descuento = 0.10;
+            }
+
+            let total = p - (p * descuento);
+
+            document.getElementById('resultado').innerText =
+            "TOTAL: $" + total.toFixed(2);
+
+        }
+
+    </script>
+
+</body>
+</html>

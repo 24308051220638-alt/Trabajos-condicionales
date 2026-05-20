@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3.4</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body{
+            background:#f1f5f9;
+            font-family:'Segoe UI', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="p-6 md:p-8 min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+
+        <!-- HEADER -->
+        <header class="bg-white rounded-3xl shadow-sm border border-slate-100 p-5 flex justify-between items-center mb-8">
+
+            <div>
+                <h1 class="text-4xl font-black text-slate-800">
+                    EJERCICIO <span class="text-[#5a56e0]">3.4</span>
+                </h1>
+
+                <p class="text-slate-400 mt-2">
+                    ESTACIONAMIENTO
+                </p>
+            </div>
+
+            <a href="problemas.html"
+            class="bg-[#1a1c22] text-white px-8 py-3 rounded-2xl font-bold
+            hover:bg-slate-800 hover:scale-105 hover:-translate-y-1 hover:shadow-2xl
+            transition-all duration-300 active:scale-95">
+                VOLVER
+            </a>
+
+        </header>
+
+        <!-- CONTENIDO -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-100 p-10">
+
+            <!-- DESCRIPCION -->
+            <div class="bg-indigo-50 border-l-4 border-[#5a56e0] p-6 rounded-r-xl mb-10 text-slate-700">
+                Calcular el costo del estacionamiento.
+            </div>
+
+            <!-- FORMULARIO -->
+            <div class="max-w-xl mx-auto space-y-5">
+
+                <input 
+                    type="number"
+                    id="horas"
+                    placeholder="Horas"
+                    class="w-full p-5 rounded-2xl border border-slate-200 outline-none focus:ring-2 focus:ring-[#5a56e0] transition-all"
+                >
+
+                <button 
+                    onclick="calcular()"
+                    class="w-full bg-[#5a56e0] text-white p-5 rounded-2xl font-bold shadow-lg transition-all duration-300 hover:bg-[#4844c9] hover:scale-105 hover:-translate-y-1 hover:shadow-2xl active:scale-95">
+                    CALCULAR
+                </button>
+
+                <div 
+                    id="resultado"
+                    class="border-2 border-dashed border-indigo-200 p-8 rounded-3xl text-center font-black text-2xl text-[#5a56e0] transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    ESPERANDO DATOS...
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        function calcular(){
+
+            let h = Number(document.getElementById('horas').value);
+            let total = 0;
+
+            if(h <= 2){
+                total = h * 5;
+            }
+            else if(h <= 5){
+                total = 10 + ((h - 2) * 4);
+            }
+            else if(h <= 10){
+                total = 22 + ((h - 5) * 3);
+            }
+            else{
+                total = 37 + ((h - 10) * 2);
+            }
+
+            document.getElementById('resultado').innerText = "TOTAL: $" + total;
+
+        }
+
+    </script>
+
+</body>
+</html>
